@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSentinel AI | Network Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>NetSentinel</h2>
+                <span>AI SECURITY PLATFORM</span>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-text">
+                <strong>Campus Network</strong>
+                <span>Security Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-label">PLATFORM</div>
+
+        <nav>
+            <a href="#" class="nav-item active" data-page="overview">
+                <span class="nav-icon">◫</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="monitoring">
+                <span class="nav-icon">⌁</span>
+                <span>Live Monitoring</span>
+                <span class="nav-badge live">LIVE</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="detections">
+                <span class="nav-icon">◎</span>
+                <span>Detection Analysis</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="datasets">
+                <span class="nav-icon">▤</span>
+                <span>Datasets</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="alerts">
+                <span class="nav-icon">⚑</span>
+                <span>Alerts</span>
+                <span class="nav-count" id="alertNavCount">4</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="history">
+                <span class="nav-icon">◷</span>
+                <span>Detection History</span>
+            </a>
+
+        </nav>
+
+        <div class="nav-label">INTELLIGENCE</div>
+
+        <nav>
+            <a href="#" class="nav-item" data-page="models">
+                <span class="nav-icon">⌘</span>
+                <span>Models & Performance</span>
+            </a>
+
+            <a href="#" class="nav-item" data-page="reports">
+                <span class="nav-icon">▧</span>
+                <span>Reports</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-card">
+                <div class="system-top">
+                    <span class="system-dot"></span>
+                    <span>System Status</span>
+                </div>
+
+                <strong>All systems operational</strong>
+
+                <div class="system-bar">
+                    <div></div>
+                </div>
+
+                <small>Detection engine ready</small>
+            </div>
+
+            <a href="#" class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+            <div class="profile">
+                <div class="profile-avatar">NS</div>
+                <div class="profile-info">
+                    <strong>Security Analyst</strong>
+                    <span>Administrator</span>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="separator">/</span>
+                <strong id="currentPageName">Overview</strong>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="connection-status">
+                    <span class="system-dot"></span>
+                    <span id="connectionText">Connecting to API</span>
+                </div>
+
+                <button class="icon-button" id="refreshBtn" title="Refresh">
+                    ↻
+                </button>
+
+                <button class="icon-button notification-button" title="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW PAGE -->
+        <section class="page active" id="overview">
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">SECURITY OVERVIEW</div>
+                    <h1>Network Intelligence</h1>
+                    <p>Monitor activity, identify anomalies and investigate network signals.</p>
+                </div>
+
+                <div class="heading-actions">
+                    <button class="button secondary" id="exportBtn">
+                        ↓ Export
+                    </button>
+
+                    <button class="button primary" id="analyzeBtn">
+                        <span>＋</span> New Analysis
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- METRIC CARDS -->
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">EVENTS ANALYZED</span>
+                        <span class="metric-icon cyan">⌁</span>
+                    </div>
+
+                    <div class="metric-value" id="eventsMetric">12,846</div>
+
+                    <div class="metric-footer">
+                        <span class="metric-change positive">↗ 12.8%</span>
+                        <span>vs previous period</span>
+                    </div>
+                </div>
+
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">ANOMALIES DETECTED</span>
+                        <span class="metric-icon purple">◎</span>
+                    </div>
+
+                    <div class="metric-value" id="anomalyMetric">248</div>
+
+                    <div class="metric-footer">
+                        <span class="metric-change neutral">Analysis indicators</span>
+                    </div>
+                </div>
+
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">HIGH-RISK SIGNALS</span>
+                        <span class="metric-icon red">⚑</span>
+                    </div>
+
+                    <div class="metric-value" id="highRiskMetric">18</div>
+
+                    <div class="metric-footer">
+                        <span class="metric-change negative">Requires review</span>
+                    </div>
+                </div>
+
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">MODEL CONFIDENCE</span>
+                        <span class="metric-icon green">✳</span>
+                    </div>
+
+                    <div class="metric-value" id="confidenceMetric">96.4<span class="metric-unit">%</span></div>
+
+                    <div class="metric-footer">
+                        <span class="metric-change positive">Model performance</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CHART AREA -->
+            <div class="content-grid">
+
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Network Activity</h3>
+                            <p>Event volume and anomaly trends</p>
+                        </div>
+
+                        <select class="select-control" id="chartPeriod">
+                            <option value="7">Last 7 days</option>
+                            <option value="30">Last 30 days</option>
+                        </select>
+
+                    </div>
+
+                    <div class="chart-legend">
+                        <span><i class="legend-dot cyan-dot"></i> Network events</span>
+                        <span><i class="legend-dot red-dot"></i> Anomalies</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- RISK DISTRIBUTION -->
+                <div class="panel risk-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Risk Distribution</h3>
+                            <p>Detected signal severity</p>
+                        </div>
+                    </div>
+
+                    <div class="risk-chart-wrap">
+
+                        <div class="risk-donut" id="riskDonut">
+                            <div class="donut-center">
+                                <strong id="totalRisk">248</strong>
+                                <span>Signals</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-legend">
+
+                        <div class="risk-legend-item">
+                            <span class="risk-color high"></span>
+                            <span>High</span>
+                            <strong id="highCount">18</strong>
+                        </div>
+
+                        <div class="risk-legend-item">
+                            <span class="risk-color medium"></span>
+                            <span>Medium</span>
+                            <strong id="mediumCount">64</strong>
+                        </div>
+
+                        <div class="risk-legend-item">
+                            <span class="risk-color low"></span>
+                            <span>Low</span>
+                            <strong id="lowCount">166</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOWER SECTION -->
+            <div class="content-grid lower-grid">
+
+                <!-- RECENT ALERTS -->
+                <div class="panel alerts-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Recent Signals</h3>
+                            <p>Latest detection indicators</p>
+                        </div>
+
+                        <button class="text-button" data-page-link="alerts">
+                            View all →
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>EVENT</th>
+                                    <th>SEVERITY</th>
+                                    <th>TIME</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentAlertsBody">
+
+                                <tr>
+                                    <td>
+                                        <div class="event-cell">
+                                            <div class="event-icon red-bg">⚑</div>
+                                            <div>
+                                                <strong>Unusual login activity</strong>
+                                                <small>Authentication monitoring</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td><span class="severity high">HIGH</span></td>
+                                    <td>2 min ago</td>
+                                    <td><span class="status pending">Review</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="event-cell">
+                                            <div class="event-icon orange-bg">⌁</div>
+                                            <div>
+                                                <strong>Connection spike</strong>
+                                                <small>Traffic analysis</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td><span class="severity medium">MEDIUM</span></td>
+                                    <td>14 min ago</td>
+                                    <td><span class="status pending">Review</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="event-cell">
+                                            <div class="event-icon purple-bg">◉</div>
+                                            <div>
+                                                <strong>Outlier session duration</strong>
+                                                <small>Behavior analysis</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td><span class="severity low">LOW</span></td>
+                                    <td>31 min ago</td>
+                                    <td><span class="status reviewed">Reviewed</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="event-cell">
+                                            <div class="event-icon red-bg">⇧</div>
+                                            <div>
+                                                <strong>High data transfer</strong>
+                                                <small>Data usage analysis</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td><span class="severity high">HIGH</span></td>
+                                    <td>48 min ago</td>
+                                    <td><span class="status pending">Review</span></td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MODEL STATUS -->
+                <div class="panel models-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Detection Engine</h3>
+                            <p>Algorithm overview</p>
+                        </div>
+
+                        <span class="engine-badge">
+                            <span class="system-dot"></span> READY
+                        </span>
+
+                    </div>
+
+                    <div class="model-list">
+
+                        <div class="model-row">
+                            <div class="model-symbol">IF</div>
+                            <div class="model-details">
+                                <strong>Isolation Forest</strong>
+                                <span>Unsupervised detection</span>
+                            </div>
+                            <span class="model-status">Ready</span>
+                        </div>
+
+                        <div class="model-row">
+                            <div class="model-symbol">LO</div>
+                            <div class="model-details">
+                                <strong>Local Outlier Factor</strong>
+                                <span>Density-based detection</span>
+                            </div>
+                            <span class="model-status">Ready</span>
+                        </div>
+
+                        <div class="model-row">
+                            <div class="model-symbol">SV</div>
+                            <div class="model-details">
+                                <strong>One-Class SVM</strong>
+                                <span>Boundary-based detection</span>
+                            </div>
+                            <span class="model-status">Ready</span>
+                        </div>
+
+                        <div class="model-row">
+                            <div class="model-symbol">ZR</div>
+                            <div class="model-details">
+                                <strong>Statistical Detectors</strong>
+                                <span>Z-Score & IQR</span>
+                            </div>
+                            <span class="model-status">Ready</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM FOOTER -->
+            <div class="dashboard-footer">
+                <span>NetSentinel AI <span class="footer-separator">•</span> Network Intelligence Platform</span>
+                <span id="lastUpdated">Dashboard initialized</span>
+            </div>
+
+        </section>
+
+
+        <!-- OTHER PAGE PLACEHOLDERS -->
+        <section class="page placeholder-page" id="monitoring">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">NETWORK OBSERVABILITY</div>
+                    <h1>Live Monitoring</h1>
+                    <p>Monitor incoming network events and activity indicators.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">⌁</div>
+                <h2>Monitoring Workspace</h2>
+                <p>Live network event integration will appear here.</p>
+            </div>
+        </section>
+
+
+        <section class="page placeholder-page" id="detections">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">INVESTIGATION</div>
+                    <h1>Detection Analysis</h1>
+                    <p>Submit events for anomaly analysis and inspect results.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">◎</div>
+                <h2>Detection Workspace</h2>
+                <p>Single-event and batch analysis will be connected to your API.</p>
+            </div>
+        </section>
+
+
+        <section class="page placeholder-page" id="datasets">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">DATA MANAGEMENT</div>
+                    <h1>Datasets</h1>
+                    <p>Upload, validate and analyze network datasets.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">▤</div>
+                <h2>Dataset Workspace</h2>
+                <p>Dataset upload and analysis integration will appear here.</p>
+            </div>
+        </section>
+
+
+        <section class="page placeholder-page" id="alerts">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">SECURITY SIGNALS</div>
+                    <h1>Alerts</h1>
+                    <p>Review and manage anomaly indicators.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">⚑</div>
+                <h2>Alert Center</h2>
+                <p>Alert management will connect to the backend alert service.</p>
+            </div>
+        </section>
+
+
+        <section class="page placeholder-page" id="history">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">AUDIT TRAIL</div>
+                    <h1>Detection History</h1>
+                    <p>Review previous analysis results.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">◷</div>
+                <h2>Analysis History</h2>
+                <p>Persistent detection history integration will appear here.</p>
+            </div>
+        </section>
+
+
+        <section class="page placeholder-page" id="models">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">MACHINE LEARNING</div>
+                    <h1>Models & Performance</h1>
+                    <p>Review detector performance and evaluation metrics.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">⌘</div>
+                <h2>Model Intelligence</h2>
+                <p>Model evaluation metrics will connect to the backend.</p>
+            </div>
+        </section>
+
+
+        <section class="page placeholder-page" id="reports">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">DOCUMENTATION</div>
+                    <h1>Reports</h1>
+                    <p>Generate analysis summaries and security reports.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">▧</div>
+                <h2>Reporting Center</h2>
+                <p>Report generation will connect to the report service.</p>
+            </div>
+        </section>
+
+
+        <section class="page placeholder-page" id="settings">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">CONFIGURATION</div>
+                    <h1>Settings</h1>
+                    <p>Configure your workspace.</p>
+                </div>
+            </div>
+            <div class="panel placeholder-panel">
+                <div class="placeholder-icon">⚙</div>
+                <h2>Workspace Settings</h2>
+                <p>System configuration options will appear here.</p>
+            </div>
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- NEW ANALYSIS MODAL -->
+<div class="modal-overlay" id="analysisModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <div class="eyebrow">DETECTION ENGINE</div>
+                <h2>New Analysis</h2>
+            </div>
+
+            <button class="modal-close" id="closeModal">×</button>
+        </div>
+
+        <p class="modal-description">
+            Submit a network event for anomaly analysis.
+        </p>
+
+        <form id="analysisForm">
+
+            <label for="eventInput">Network Event JSON</label>
+
+            <textarea id="eventInput" placeholder='{
+  "failed_login_attempts": 8,
+  "connection_count": 120,
+  "bytes_transferred": 5000000,
+  "session_duration": 600
+}' required></textarea>
+
+            <div class="modal-footer">
+                <button type="button" class="button secondary" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="button primary">
+                    Analyze Event →
+                </button>
+            </div>
+
+        </form>
+
+        <div class="analysis-result" id="analysisResult"></div>
+
+    </div>
+
+</div>
+
+ <script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
