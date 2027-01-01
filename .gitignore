@@ -8,3 +8,5 @@ venv/
 *.sqlite3
 *.joblib
 *.pkl
+datasets/processed/*
+datasets/uploads/*
